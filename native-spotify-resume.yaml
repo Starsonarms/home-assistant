@@ -1,0 +1,112 @@
+# Native (no Music Assistant) Spotify resume on Sonos
+# =====================================================
+# Approach: latch the phone's Spotify session from HA's Spotify integration
+# (media_player.spotify_christian_palm, which mirrors the account-wide Connect
+# session, source "iPhone") into input_text helpers, then on button press play
+# on the native Sonos group via Spotify Connect device transfer.
+#
+# LIMITATION: HA's Spotify integration exposes the track URI (spotify:track:...)
+# but not the album ID, so this plays the *track* on Sonos. Playing "the same
+# album starting at that track" requires the Spotify album URI + offset, which
+# HA does not expose as a service. To get full-album-from-track natively you
+# need a Spotify Web API call (track -> album id) — see the rest_command
+# stub at the bottom (requires token handling that HA does not expose easily).
+#
+# Helpers (create via Settings -> Devices & Services -> Helpers -> Text):
+#   input_text.spotify_senaste_uri     (spotify:track:<id>)
+#   input_text.spotify_senaste_album    (album name)
+#   input_text.spotify_senaste_lat      (track title)
+#   input_text.spotify_senaste_artist   (artist)
+
+# ---------- Latch automation ----------
+automation:
+  - alias: "Lagra Spotify-låt från telefonen"
+    id: lagra_spotify_telefon
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: media_player.spotify_christian_palm
+        attribute: media_content_id
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ trigger.to_state.attributes.media_content_id is not none
+             and trigger.to_state.attributes.media_content_id != '' }}
+    actions:
+      - action: input_text.set_value
+        target: { entity_id: input_text.spotify_senaste_uri }
+        data:
+          value: "{{ trigger.to_state.attributes.media_content_id }}"
+      - action: input_text.set_value
+        target: { entity_id: input_text.spotify_senaste_album }
+        data:
+          value: "{{ trigger.to_state.attributes.media_album_name | default('', true) }}"
+      - action: input_text.set_value
+        target: { entity_id: input_text.spotify_senaste_lat }
+        data:
+          value: "{{ trigger.to_state.attributes.media_title | default('', true) }}"
+      - action: input_text.set_value
+        target: { entity_id: input_text.spotify_senaste_artist }
+        data:
+          value: "{{ trigger.to_state.attributes.media_artist | default('', true) }}"
+
+# ---------- Script ----------
+script:
+  fortsatt_spotify:
+    alias: "Fortsätt Spotify"
+    mode: single
+    description: "Spela senast lärda Spotify-låt på Sonos (native, utan MA)"
+    icon: mdi:play-circle
+    sequence:
+      # Pick a Sonos device name that appears in the Spotify account's device list.
+      # Adjust if your Sonos group has a different name in Spotify Connect.
+      - variables:
+          spotify_track: "{{ states('input_text.spotify_senaste_uri') }}"
+          spotify_album: "{{ states('input_text.spotify_senaste_album') }}"
+          spotify_lat: "{{ states('input_text.spotify_senaste_lat') }}"
+          spotify_artist: "{{ states('input_text.spotify_senaste_artist') }}"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ spotify_track != '' and spotify_track != 'unknown' }}"
+            sequence:
+              # Switch the Spotify Connect session to a Sonos device, then play the track.
+              - action: media_player.select_source
+                target: { entity_id: media_player.spotify_christian_palm }
+                data:
+                  source: "Vardagsrum"   # Sonos device name as shown in Spotify Connect
+              - action: media_player.play_media
+                target: { entity_id: media_player.spotify_christian_palm }
+                data:
+                  media_content_type: music
+                  media_content_id: "{{ spotify_track }}"
+              - action: tts.speak
+                data:
+                  media_player_entity_id: media_player.vardagsrum_satellite_1_media_player
+                  message: "Fortsätter {{ spotify_lat }} av {{ spotify_artist }}"
+        default:
+          - action: tts.speak
+            data:
+              media_player_entity_id: media_player.vardagsrum_satellite_1_media_player
+              message: "Ingen Spotify-låt lärdd"
+
+# ---------- Dashboard tile (min-kontrollpanel / Main, second vertical-stack) ----------
+# Add this card into views[0].cards[1].cards (next to custom:sonos-card):
+#   - type: custom:mushroom-template-card
+#     icon: mdi:play-circle
+#     primary: Fortsätt Spotify
+#     tap_action:
+#       action: perform-action
+#       perform_action: script.fortsatt_spotify
+#     hold_action:
+#       action: none
+
+# ---------- Optional: rest_command to resolve track -> album id via Spotify Web API ----------
+# rest_command:
+#   spotify_get_track_album:
+#     url: "https://api.spotify.com/v1/tracks/{{ track_id }}"
+#     method: GET
+#     headers:
+#       Authorization: "Bearer {{ spotify_access_token }}"
+#     # Token retrieval from HA's Spotify config entry is not exposed as a service,
+#     # so this needs a helper that refreshes the token. Keep as a stub until then.

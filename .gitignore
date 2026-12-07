@@ -1,0 +1,19 @@
+# Secrets and credentials
+opencode.json
+secrets.yaml
+*.token
+.env
+
+# Home Assistant runtime data
+.storage/
+*.db
+*.db-*
+*.sqlite
+*.log
+home-assistant.log*
+
+# Backups
+backups/
+
+# OS files
+.DS_Store

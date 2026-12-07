@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai",
+  "mcp": {
+    "homeassistant": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "ha-mcp@latest"
+      ],
+      "environment": {
+        "HOMEASSISTANT_URL": "http://homeassistant.local:8123",
+        "HOMEASSISTANT_TOKEN": "<your-home-assistant-long-lived-token>"
+      }
+    }
+  }
+}
