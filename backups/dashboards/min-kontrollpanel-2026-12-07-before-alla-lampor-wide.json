@@ -1,0 +1,3797 @@
+{
+  "_note": "Pre-change backup of the storage dashboard 'min-kontrollpanel' (Tablet), taken before converting the 'Alla lampor' subview from the custom:vertical-layout view type (masonry fallback, ~500px centred card) to a native sections view with two full-width columns. Includes the user's own 'dense_section_placement' edit on the batterier view. Restore by writing the 'config' object back via ha_config_set_dashboard(config=..., force_replace=True).",
+  "url_path": "min-kontrollpanel",
+  "config_hash_at_backup": "8798435e5842c738",
+  "config": {
+    "kiosk_mode": {
+      "user_settings": [
+        {
+          "users": [
+            "tablet"
+          ],
+          "kiosk": "{{ is_state('input_boolean.kiosk_mode', 'on') }}"
+        }
+      ]
+    },
+    "views": [
+      {
+        "type": "masonry",
+        "title": "Main",
+        "path": "Main",
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:vertical-stack-in-card",
+                "cards": [
+                  {
+                    "type": "custom:stack-in-card",
+                    "mode": "horizontal",
+                    "cards": [
+                      {
+                        "type": "shortcut",
+                        "icon": "mdi:minus",
+                        "label": "-5%",
+                        "vertical": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_morkare",
+                          "target": {
+                            "entity_id": "script.belysning_morkare"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "scene.belysning_normal",
+                        "name": "Vardag",
+                        "icon": "mdi:sofa-outline",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "shortcut",
+                        "icon": "mdi:plus",
+                        "label": "+5%",
+                        "vertical": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_ljusare",
+                          "target": {
+                            "entity_id": "script.belysning_ljusare"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "custom:stack-in-card",
+                    "mode": "horizontal",
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "scene.belysning_max",
+                        "name": "Max",
+                        "icon": "mdi:brightness-7",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "scene.belysning_tv",
+                        "name": "TV",
+                        "icon": "mdi:television",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "tv"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "tv"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "script.belysning_mood",
+                        "name": "Av",
+                        "icon": "mdi:power-off",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.belysning_mood",
+                          "target": {
+                            "entity_id": "script.belysning_mood"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "title": "Vardagsrum"
+              },
+              {
+                "type": "custom:vertical-stack-in-card",
+                "title": "Sovrum",
+                "cards": [
+                  {
+                    "type": "custom:stack-in-card",
+                    "mode": "horizontal",
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "scene.sovrum_max",
+                        "name": "Max",
+                        "icon": "mdi:brightness-7",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "scene.sovrum_normal",
+                        "name": "Vardag",
+                        "icon": "mdi:sofa-outline",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "script.sovrum_belysning",
+                        "name": "Av",
+                        "icon": "mdi:power-off",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.sovrum_belysning",
+                          "target": {
+                            "entity_id": "script.sovrum_belysning"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "custom:vertical-stack-in-card",
+                "title": "Matias rum",
+                "cards": [
+                  {
+                    "type": "custom:stack-in-card",
+                    "mode": "horizontal",
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "scene.matias_max",
+                        "name": "Max",
+                        "icon": "mdi:brightness-7",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "max"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "scene.matias_normal",
+                        "name": "Vardag",
+                        "icon": "mdi:sofa-outline",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "normal"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "script.matias_belysning",
+                        "name": "Av",
+                        "icon": "mdi:power-off",
+                        "vertical": true,
+                        "hide_state": true,
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "icon_tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "script.matias_belysning",
+                          "target": {
+                            "entity_id": "script.matias_belysning"
+                          },
+                          "data": {
+                            "mood": "off"
+                          }
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "shortcut",
+                "icon": "mdi:lightbulb-group",
+                "label": "Alla lampor",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/alla-lampor"
+                }
+              }
+            ],
+            "grid_options": {
+              "columns": 1,
+              "rows": "autom"
+            }
+          },
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:sonos-card",
+                "sections": [
+                  "player",
+                  "volumes",
+                  "groups",
+                  "grouping",
+                  "media browser",
+                  "queue"
+                ],
+                "topFavorites": [
+                  "CJ",
+                  "Chill Instrumental Mix",
+                  "My Outlaw Country",
+                  "Babymakin' - cocktail hour / bar music",
+                  "HEAVY FUZZ",
+                  "Metal-mix",
+                  "Rock-mix",
+                  "Feel Good Dinner",
+                  "P3 99.3 (Populärmusik)",
+                  "P4 Malmöhus 102.0 (Revy)",
+                  "BBC Radio 6 Music (Musik)",
+                  "myROCK 92.7 (Rock)",
+                  "Feelin' Good",
+                  "Outlaw Country",
+                  "Matias nya",
+                  "World's Best Christmas Playlist"
+                ],
+                "showNonSonosPlayers": false,
+                "entityId": "media_player.sonos_vardagsrum",
+                "entities": [
+                  "media_player.sonos_kok_2",
+                  "media_player.sonos_move",
+                  "media_player.sonos_vardagsrum",
+                  "media_player.hogtalare_badrum",
+                  "media_player.spotify_christian_palm"
+                ],
+                "dynamicVolumeSliderThreshold": 70,
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: -7px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-vacuum-card",
+                "entity": "vacuum.dreame_robot_vacuum_d9",
+                "commands": [
+                  "locate",
+                  "return_home",
+                  "start_pause"
+                ],
+                "hold_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/vacuum"
+                },
+                "icon": "mdi:robot-vacuum",
+                "icon_animation": true,
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -6px;\n  margin-bottom: -6px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "conditional",
+                "conditions": [
+                  {
+                    "condition": "state",
+                    "entity": "input_boolean.tom_dammsugaren",
+                    "state": "on"
+                  }
+                ],
+                "card": {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "input_boolean.tom_dammsugaren",
+                  "name": "Töm dammsugaren",
+                  "icon": "mdi:robot-vacuum-alert",
+                  "icon_color": "red",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.dreame_mark_bin_emptied"
+                  },
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "double_tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  margin-top: -6px;\n  margin-bottom: -6px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                  }
+                }
+              },
+              {
+                "type": "conditional",
+                "conditions": [
+                  {
+                    "condition": "state",
+                    "entity": "fan.mi_smart_standing_fan_2",
+                    "state_not": "unavailable"
+                  }
+                ],
+                "card": {
+                  "type": "custom:mushroom-fan-card",
+                  "entity": "fan.mi_smart_standing_fan_2",
+                  "icon_animation": true,
+                  "fill_container": false,
+                  "show_percentage_control": true,
+                  "show_direction_control": false,
+                  "collapsible_controls": true,
+                  "hold_action": {
+                    "action": "navigate",
+                    "navigation_path": "/min-kontrollpanel/smart-fan"
+                  },
+                  "view_layout": {
+                    "column": 3
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                  },
+                  "layout": "horizontal"
+                }
+              }
+            ]
+          }
+        ],
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "badges": [
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_hall_temperatur",
+            "name": "Hall",
+            "tap_action": {
+              "action": "none"
+            },
+            "show_entity_picture": false
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_sovrum_temperatur",
+            "name": "Sovrum",
+            "tap_action": {
+              "action": "none"
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_ute_temperatur",
+            "name": "Ute",
+            "tap_action": {
+              "action": "none"
+            },
+            "show_entity_picture": false
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "X-mas",
+            "icon": "phu:christmas-tree",
+            "color": "red",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/min-kontrollpanel/christmas"
+            },
+            "visibility": [
+              {
+                "condition": "state",
+                "entity": "binary_sensor.jultid",
+                "state": "on"
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "Vakna",
+            "icon": "mdi:weather-sunset-up",
+            "color": "orange",
+            "tap_action": {
+              "action": "perform-action",
+              "perform_action": "automation.trigger",
+              "target": {
+                "entity_id": "automation.vack_matias"
+              },
+              "data": {
+                "skip_condition": true
+              }
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "input_boolean.gast_hemma",
+            "name": "Gäst",
+            "tap_action": {
+              "action": "toggle"
+            }
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ b|min|round(0) }}%",
+            "icon": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'mdi:battery-10' if b|min <= 10 else ('mdi:battery-30' if b|min < 30 else ('mdi:battery-60' if b|min < 60 else 'mdi:battery-90')) }}",
+            "color": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'red' if b|min <= 10 else ('orange' if b|min < 30 else ('yellow' if b|min < 60 else 'green')) }}",
+            "icon_color": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'red' if b|min <= 10 else ('orange' if b|min < 30 else ('yellow' if b|min < 60 else 'green')) }}",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/min-kontrollpanel/batterier"
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "input_boolean.kiosk_mode",
+            "name": "Kiosk",
+            "tap_action": {
+              "action": "toggle"
+            },
+            "visibility": [
+              {
+                "condition": "user",
+                "users": [
+                  "81358b01215e44de8501228693da52a0"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "icon": "{{ 'mdi:pause' if is_state('media_player.spotify_matias', 'playing') else 'mdi:play' }}",
+            "icon_color": "green",
+            "tap_action": {
+              "action": "perform-action",
+              "perform_action": "media_player.media_play_pause",
+              "target": {
+                "entity_id": "media_player.spotify_matias"
+              }
+            },
+            "hold_action": {
+              "action": "more-info",
+              "entity": "media_player.spotify_matias"
+            },
+            "visibility": [
+              {
+                "condition": "or",
+                "conditions": [
+                  {
+                    "condition": "state",
+                    "entity": "media_player.spotify_matias",
+                    "state": "playing"
+                  },
+                  {
+                    "condition": "state",
+                    "entity": "media_player.spotify_matias",
+                    "state": "paused"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sections",
+        "max_columns": 2,
+        "title": "Sonos",
+        "path": "sonos",
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:sonos-card",
+                "sections": [
+                  "player"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:sonos-card",
+                "sections": [
+                  "volumes",
+                  "groups",
+                  "grouping",
+                  "media browser",
+                  "queue"
+                ],
+                "predefinedGroups": [
+                  {
+                    "name": "Kök + vardagsrum",
+                    "entities": [
+                      {
+                        "player": "media_player.sonos_vardagsrum",
+                        "volume": 15
+                      },
+                      {
+                        "player": "media_player.kok",
+                        "volume": 15
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Alla",
+                    "entities": [
+                      {
+                        "player": "media_player.sonos_vardagsrum",
+                        "volume": 15
+                      },
+                      {
+                        "player": "media_player.kok",
+                        "volume": 15
+                      },
+                      {
+                        "player": "media_player.sonos_move",
+                        "volume": 20
+                      }
+                    ]
+                  }
+                ],
+                "topFavorites": [
+                  "CJ",
+                  "Chill Instrumental Mix",
+                  "My Outlaw Country",
+                  "Babymakin' - cocktail hour / bar music",
+                  "HEAVY FUZZ",
+                  "Metal-mix",
+                  "Rock-mix",
+                  "Feel Good Dinner",
+                  "P3 99.3 (Populärmusik)",
+                  "P4 Malmöhus 102.0 (Revy)",
+                  "BBC Radio 6 Music (Musik)",
+                  "myROCK 92.7 (Rock)",
+                  "Feelin' Good",
+                  "Outlaw Country",
+                  "Matias nya",
+                  "World's Best Christmas Playlist"
+                ],
+                "grid_options": {
+                  "columns": "full",
+                  "rows": 8
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:mushroom-chips-card",
+                "chips": [
+                  {
+                    "type": "template",
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    },
+                    "icon": "",
+                    "icon_color": "",
+                    "picture": "/local/images/back-arrow-icon.png",
+                    "hold_action": {
+                      "action": "none"
+                    },
+                    "double_tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "cards": [],
+        "visible": [
+          {
+            "user": "4b3cbe097cba4212b7a723235be03971"
+          },
+          {
+            "user": "81358b01215e44de8501228693da52a0"
+          }
+        ],
+        "theme": "ios-dark-mode-dark-blue-alternative"
+      },
+      {
+        "type": "sections",
+        "subview": true,
+        "title": "Alarm",
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [],
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "vertical-stack",
+                "cards": [
+                  {
+                    "square": false,
+                    "type": "grid",
+                    "cards": [
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_vack_oss_vardag",
+                        "name": "Väck oss",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_vack_mig_vardag",
+                        "name": "7:30",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_9_00",
+                        "name": "09:00",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_vack_mig_helg",
+                        "name": "10:00",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_datetime.matias_morgon_tid",
+                        "name": "Matias morgon",
+                        "show_state": true,
+                        "tap_action": {
+                          "action": "more-info"
+                        }
+                      }
+                    ],
+                    "columns": 4
+                  },
+                  {
+                    "square": false,
+                    "type": "grid",
+                    "cards": [
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_laggdags_vardag",
+                        "name": "21:00",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.toggle_laggdags_helg",
+                        "name": "22:00",
+                        "icon": "mdi:toggle-switch-off-outline",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "mdi:toggle-switch-outline"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "mdi:toggle-switch-off-outline"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.matias_sova",
+                        "show_state": false,
+                        "name": "Sova",
+                        "icon": "mdi:sleep",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.matias_morgon",
+                        "show_state": false,
+                        "name": "Vakna",
+                        "icon": "mdi:sleep-off",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey"
+                          }
+                        ]
+                      }
+                    ],
+                    "columns": 4
+                  },
+                  {
+                    "square": false,
+                    "type": "grid",
+                    "cards": [
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.sonos_7_00",
+                        "name": "07:00",
+                        "icon": "phu:sonos-move",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "phu:sonos-move"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "phu:sonos-move"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "custom:button-card",
+                        "styles": {
+                          "card": [
+                            {
+                              "font-size": "13px"
+                            },
+                            {
+                              "font-weight": "bold"
+                            }
+                          ]
+                        },
+                        "entity": "input_boolean.sonos_7_30",
+                        "name": "07:30",
+                        "icon": "phu:sonos-move",
+                        "state": [
+                          {
+                            "value": "on",
+                            "color": "green",
+                            "icon": "phu:sonos-move"
+                          },
+                          {
+                            "value": "off",
+                            "color": "grey",
+                            "icon": "phu:sonos-move"
+                          }
+                        ]
+                      }
+                    ],
+                    "columns": 4
+                  }
+                ],
+                "title": "Väckningar"
+              },
+              {
+                "type": "custom:mushroom-chips-card",
+                "chips": [
+                  {
+                    "type": "template",
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    },
+                    "icon": "",
+                    "icon_color": "",
+                    "picture": "/local/images/back-arrow-icon.png",
+                    "hold_action": {
+                      "action": "none"
+                    },
+                    "double_tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "max_columns": 1,
+        "path": "alarm",
+        "icon": "mdi:alarm",
+        "layout": {},
+        "visible": [
+          {
+            "user": "4b3cbe097cba4212b7a723235be03971"
+          },
+          {
+            "user": "81358b01215e44de8501228693da52a0"
+          }
+        ],
+        "dense_section_placement": true,
+        "badges": []
+      },
+      {
+        "type": "custom:vertical-layout",
+        "title": "Vacuum",
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [
+          {
+            "type": "custom:xiaomi-vacuum-map-card",
+            "map_source": {
+              "camera": "camera.dreame_robot_vacuum_d9_map"
+            },
+            "calibration_source": {
+              "camera": true
+            },
+            "entity": "vacuum.dreame_robot_vacuum_d9",
+            "vacuum_platform": "Tasshack/dreame-vacuum",
+            "map_locked": true
+          },
+          {
+            "type": "custom:mushroom-chips-card",
+            "chips": [
+              {
+                "type": "template",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                },
+                "icon": "",
+                "icon_color": "",
+                "picture": "/local/images/back-arrow-icon.png",
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                }
+              }
+            ]
+          }
+        ],
+        "icon": "mdi:robot-vacuum",
+        "subview": true,
+        "path": "vacuum"
+      },
+      {
+        "type": "custom:vertical-layout",
+        "path": "smart-fan",
+        "title": "Smart Fan",
+        "icon": "mdi:fan",
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [
+          {
+            "type": "custom:fan-xiaomi",
+            "name": "Xiaomi Fan",
+            "entity": "fan.mi_smart_standing_fan_2",
+            "disable_animation": false,
+            "platform": "xiaomi_miio_fan",
+            "force_sleep_mode_support": true
+          },
+          {
+            "type": "custom:mushroom-chips-card",
+            "chips": [
+              {
+                "type": "template",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                },
+                "icon": "",
+                "icon_color": "",
+                "picture": "/local/images/back-arrow-icon.png",
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                }
+              }
+            ]
+          }
+        ],
+        "subview": true
+      },
+      {
+        "type": "custom:vertical-layout",
+        "subview": true,
+        "path": "tv-led",
+        "title": "TV-led",
+        "icon": "phu:lightstrip-tv",
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [
+          {
+            "type": "custom:vertical-stack-in-card",
+            "cards": [
+              {
+                "shorten_cards": false,
+                "consolidate_entities": true,
+                "child_card": false,
+                "hide_header": false,
+                "show_header_icon": false,
+                "header": "",
+                "color_wheel": true,
+                "persist_features": false,
+                "brightness": true,
+                "color_temp": false,
+                "white_value": false,
+                "color_picker": true,
+                "speed": true,
+                "intensity": false,
+                "force_features": true,
+                "show_slider_percent": true,
+                "full_width_sliders": false,
+                "brightness_icon": "weather-sunny",
+                "white_icon": "file-word-box",
+                "temperature_icon": "thermometer",
+                "speed_icon": "speedometer",
+                "intensity_icon": "transit-connection-horizontal",
+                "type": "custom:light-entity-card",
+                "entity": "light.fancy_led",
+                "effects_list": false
+              },
+              {
+                "type": "entities",
+                "entities": [
+                  {
+                    "entity": "select.hdmi_sync_light_scene"
+                  }
+                ],
+                "show_header_toggle": false,
+                "state_color": false
+              },
+              {
+                "type": "custom:mushroom-chips-card",
+                "chips": [
+                  {
+                    "type": "template",
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    },
+                    "icon": "",
+                    "icon_color": "",
+                    "picture": "/local/images/back-arrow-icon.png",
+                    "hold_action": {
+                      "action": "none"
+                    },
+                    "double_tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    }
+                  }
+                ],
+                "alignment": "justify"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "custom:vertical-layout",
+        "path": "christmas",
+        "title": "Christmas",
+        "icon": "phu:christmas-tree",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:mushroom-entity-card",
+                "icon_color": "amber",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "mdi:star",
+                "entity": "switch.julstjarna_christian",
+                "name": "Julstjärna sovrum",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "icon_color": "amber",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "mdi:star",
+                "name": "Julstjärna Matias",
+                "entity": "switch.julstjarna_matias",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "icon_color": "green",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "phu:christmas-tree",
+                "name": "Julgran",
+                "entity": "switch.julgran_uttag_1",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "icon_color": "amber",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "mdi:star",
+                "entity": "switch.julstjarna_vardagsrum",
+                "name": "Julstjärna vardagsrum ",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "phu:nanoleaf-outdoor-string",
+                "name": "Ljusslinga utomhus",
+                "entity": "light.led_bulb_string_lights_2",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              }
+            ],
+            "grid_options": {
+              "columns": 1,
+              "rows": "autom"
+            }
+          },
+          {
+            "type": "custom:mushroom-chips-card",
+            "chips": [
+              {
+                "type": "template",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                },
+                "icon": "",
+                "icon_color": "",
+                "picture": "/local/images/back-arrow-icon.png",
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                }
+              }
+            ]
+          }
+        ],
+        "theme": "ios-dark-mode-blue-red-alternative"
+      },
+      {
+        "type": "custom:vertical-layout",
+        "path": "alla-lampor",
+        "title": "Alla lampor",
+        "icon": "mdi:lightbulb-group",
+        "subview": true,
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [
+          {
+            "type": "horizontal-stack",
+            "cards": [
+              {
+                "type": "vertical-stack",
+                "cards": [
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "title": "Vardagsrum",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.vardagsrum_tak",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": true,
+                        "icon": "phu:ikea-ps-2014-open",
+                        "name": "Vardagsrum tak",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.ikea_lampa_pilskott_lampa",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Vardagsrum golv",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.hoger_fonster",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Vardagsrum fönster",
+                        "icon": "mdi:ceiling-light",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-entity-card",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "icon": "mdi:unicorn-variant",
+                        "entity": "switch.aplampa_uttag_1",
+                        "name": "Vardagsrum aplampa",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "title": "Kök",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.vanster_fonster",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Kök fönster",
+                        "icon": "mdi:ceiling-light",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.dimmer_underskap_lampa",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "none"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Kök underskåp",
+                        "icon": "phu:bulb-group-ceiling-flush-circular",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "title": "Hall",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-entity-card",
+                        "entity": "switch.wiz_socket",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "icon": "mdi:led-strip",
+                        "name": "Hall ledstrip",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-entity-card",
+                        "entity": "switch.hallampa",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "icon": "phu:desk-lamp",
+                        "name": "Hallampa",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "vertical-stack",
+                "cards": [
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "title": "Sovrum",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.sovrum_tak",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "icon": "phu:ceiling-lamp-round",
+                        "name": "Sovrum tak",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.fonsterlampa",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Sovrum fönster",
+                        "icon": "mdi:floor-lamp",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.wled",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Sovrum ledstrip",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "title": "Matias rum",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.takplafond_matias",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Matias tak",
+                        "icon": "phu:ceiling-aurelle-circle",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.matias_fonster",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "icon": "mdi:floor-lamp",
+                        "name": "Matias fönster",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.matiasledlist",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "layout": "horizontal",
+                        "primary_info": "name",
+                        "secondary_info": "state",
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        },
+                        "fill_container": false,
+                        "name": "Matias ledstrip",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "name": "TV-led",
+                        "icon": "phu:lightstrip-tv",
+                        "entity": "light.fancy_led",
+                        "hold_action": {
+                          "action": "navigate",
+                          "navigation_path": "/min-kontrollpanel/tv-led"
+                        },
+                        "double_tap_action": {
+                          "action": "more-info"
+                        },
+                        "layout": "horizontal",
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-chips-card",
+                        "alignment": "justify",
+                        "chips": [
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "select.select_option",
+                              "target": {
+                                "entity_id": "select.hdmi_sync_light_scene"
+                              },
+                              "data": {
+                                "option": "Screen - Movie"
+                              }
+                            },
+                            "icon": "{{ 'mdi:movie-open' if is_state('select.hdmi_sync_light_scene', 'Screen - Movie') else 'mdi:movie-open-outline' }}",
+                            "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Screen - Movie') else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "select.select_option",
+                              "target": {
+                                "entity_id": "select.hdmi_sync_light_scene"
+                              },
+                              "data": {
+                                "option": "Screen - Game"
+                              }
+                            },
+                            "icon": "{{ 'mdi:gamepad-variant' if is_state('select.hdmi_sync_light_scene', 'Screen - Game') else 'mdi:gamepad-variant-outline' }}",
+                            "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Screen - Game') else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "select.select_option",
+                              "target": {
+                                "entity_id": "select.hdmi_sync_light_scene"
+                              },
+                              "data": {
+                                "option": "Music - Spectrum"
+                              }
+                            },
+                            "icon": "{{ 'mdi:music-note' if is_state('select.hdmi_sync_light_scene', 'Music - Spectrum') else 'mdi:music-note-outline' }}",
+                            "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Music - Spectrum') else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "select.select_option",
+                              "target": {
+                                "entity_id": "select.hdmi_sync_light_scene"
+                              },
+                              "data": {
+                                "option": "Scene - Rainbow"
+                              }
+                            },
+                            "icon": "{{ 'mdi:looks' if is_state('select.hdmi_sync_light_scene', 'Scene - Rainbow') else 'mdi:looks' }}",
+                            "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Scene - Rainbow') else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "select.select_option",
+                              "target": {
+                                "entity_id": "select.hdmi_sync_light_scene"
+                              },
+                              "data": {
+                                "option": "Color Scene - Breath"
+                              }
+                            },
+                            "icon": "{{ 'mdi:weather-windy' if is_state('select.hdmi_sync_light_scene', 'Color Scene - Breath') else 'mdi:weather-windy' }}",
+                            "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Color Scene - Breath') else '' }}"
+                          }
+                        ],
+                        "card_mod": {
+                          "style": {
+                            "mushroom-chips-card$": {
+                              ".": ".chip-container {\n  flex-wrap: nowrap;\n}\nmushroom-chip {\n  flex: 1 1 0%;\n}\n",
+                              "mushroom-chip$": "ha-card {\n  width: 100%;\n}\n"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "card_mod": {
+                      "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                    },
+                    "title": "TV-led"
+                  },
+                  {
+                    "type": "custom:vertical-stack-in-card",
+                    "cards": [
+                      {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.led_bulb_string_lights_2",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "show_color_temp_control": true,
+                        "show_color_control": true,
+                        "collapsible_controls": true,
+                        "name": "Ljusslinga ute",
+                        "icon": "phu:light-string",
+                        "layout": "horizontal",
+                        "hold_action": {
+                          "action": "more-info"
+                        },
+                        "tap_action": {
+                          "action": "toggle"
+                        },
+                        "card_mod": {
+                          "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                        }
+                      },
+                      {
+                        "type": "custom:mushroom-chips-card",
+                        "alignment": "justify",
+                        "chips": [
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "light.turn_on",
+                              "target": {
+                                "entity_id": "light.led_bulb_string_lights_2"
+                              },
+                              "data": {
+                                "effect": "Twilight"
+                              }
+                            },
+                            "icon": "{{ 'mdi:weather-sunset-up' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Twilight' else 'mdi:weather-sunset-up' }}",
+                            "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Twilight' else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "light.turn_on",
+                              "target": {
+                                "entity_id": "light.led_bulb_string_lights_2"
+                              },
+                              "data": {
+                                "effect": "Moonlight"
+                              }
+                            },
+                            "icon": "{{ 'mdi:weather-night' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Moonlight' else 'mdi:weather-night' }}",
+                            "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Moonlight' else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "light.turn_on",
+                              "target": {
+                                "entity_id": "light.led_bulb_string_lights_2"
+                              },
+                              "data": {
+                                "effect": "Meditation"
+                              }
+                            },
+                            "icon": "{{ 'mdi:meditation' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Meditation' else 'mdi:meditation' }}",
+                            "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Meditation' else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "light.turn_on",
+                              "target": {
+                                "entity_id": "light.led_bulb_string_lights_2"
+                              },
+                              "data": {
+                                "effect": "Romantic"
+                              }
+                            },
+                            "icon": "{{ 'mdi:heart' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Romantic' else 'mdi:heart' }}",
+                            "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Romantic' else '' }}"
+                          },
+                          {
+                            "type": "template",
+                            "tap_action": {
+                              "action": "perform-action",
+                              "perform_action": "light.turn_on",
+                              "target": {
+                                "entity_id": "light.led_bulb_string_lights_2"
+                              },
+                              "data": {
+                                "effect": "Night"
+                              }
+                            },
+                            "icon": "{{ 'mdi:star' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Night' else 'mdi:star' }}",
+                            "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Night' else '' }}"
+                          }
+                        ],
+                        "card_mod": {
+                          "style": {
+                            "mushroom-chips-card$": {
+                              ".": ".chip-container {\n  flex-wrap: nowrap;\n}\nmushroom-chip {\n  flex: 1 1 0%;\n}\n",
+                              "mushroom-chip$": "ha-card {\n  width: 100%;\n}\n"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "card_mod": {
+                      "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: 0px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                    },
+                    "title": "Ljusslinga ute"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-chips-card",
+            "chips": [
+              {
+                "type": "template",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                },
+                "icon": "",
+                "icon_color": "",
+                "picture": "/local/images/back-arrow-icon.png",
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sections",
+        "subview": true,
+        "path": "batterier",
+        "title": "Batterier",
+        "icon": "mdi:battery",
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "cards": [],
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Badrum",
+                "icon": "mdi:bathtub"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.body_batteri",
+                "name": "Body+",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Hall",
+                "icon": "mdi:door"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.temp_sens_hall_batteri",
+                "name": "Temp sens hall",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.sonos_move_batteri",
+                "name": "Sonos Move",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Sovrum",
+                "icon": "mdi:bed"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.temp_sens_sovrum_batteri",
+                "name": "Temp sens sovrum",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.hue_dimmer_switch_1_batteri",
+                "name": "Hue dimmer",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Vardagsrum",
+                "icon": "mdi:sofa"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.ikea_rodret_dimmer_batteri",
+                "name": "RODRET Dimmer",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.dreame_robot_vacuum_d9_battery_level",
+                "name": "Dreame D9",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Matias rum",
+                "icon": "mdi:toy-brick-outline"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.motion_sensor_ts0202_batteri",
+                "name": "Motion sensor",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.ljusknapp_matias_batteri",
+                "name": "Ljusknapp",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.ikea_fjarr_batteri",
+                "name": "RODRET Dimmer",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Garderob",
+                "icon": "mdi:wardrobe"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.ikea_vallhorn_wireless_motion_sensor_batteri",
+                "name": "VALLHORN",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Utomhus",
+                "icon": "mdi:tree"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.temp_sens_ute_batteri",
+                "name": "Temp sens ute",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Övriga enheter",
+                "icon": "mdi:devices"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.homeassistantipad_battery_level_tracker",
+                "name": "HomeAssistantiPad",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.christians_ipad_pro_battery_level",
+                "name": "iPad Pro",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.christians_iphone_battery_level",
+                "name": "iPhone 17",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.christians_iphone_watch_battery_level",
+                "name": "Apple Watch",
+                "grid_options": {
+                  "columns": 6
+                }
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.matias_iphone_13_battery_level",
+                "name": "iPhone 13",
+                "grid_options": {
+                  "columns": 6
+                }
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-chips-card",
+            "chips": [
+              {
+                "type": "template",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                },
+                "icon": "",
+                "icon_color": "",
+                "picture": "/local/images/back-arrow-icon.png",
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/Main"
+                }
+              }
+            ]
+          }
+        ],
+        "dense_section_placement": true,
+        "max_columns": 1
+      },
+      {
+        "type": "sections",
+        "title": "Kamera",
+        "path": "kamera",
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "heading",
+                "heading": "Kamera",
+                "icon": "mdi:cctv",
+                "badges": [
+                  {
+                    "type": "button",
+                    "icon": "mdi:arrow-left",
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/Main"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "vertical-stack",
+                "grid_options": {
+                  "columns": "full",
+                  "rows": "auto"
+                },
+                "cards": [
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.homeassistantipad",
+                    "camera_image": "camera.homeassistantipad",
+                    "show_name": true,
+                    "show_state": true,
+                    "tap_action": {
+                      "action": "more-info"
+                    },
+                    "aspect_ratio": "4:3"
+                  },
+                  {
+                    "type": "button",
+                    "name": "Spara snapshot",
+                    "icon": "mdi:camera",
+                    "icon_height": "40px",
+                    "show_state": false,
+                    "tap_action": {
+                      "action": "perform-action",
+                      "perform_action": "script.spara_snapshot_homeassistantipad"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "vertical-stack",
+                "grid_options": {
+                  "columns": "full",
+                  "rows": "auto"
+                },
+                "cards": [
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.ipad_mini",
+                    "camera_image": "camera.ipad_mini",
+                    "show_name": true,
+                    "show_state": true,
+                    "tap_action": {
+                      "action": "more-info"
+                    },
+                    "aspect_ratio": "4:3"
+                  },
+                  {
+                    "type": "button",
+                    "name": "Spara snapshot",
+                    "icon": "mdi:camera",
+                    "icon_height": "40px",
+                    "show_state": false,
+                    "tap_action": {
+                      "action": "perform-action",
+                      "perform_action": "script.spara_snapshot_ipad_mini"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "custom:kamera-galleri",
+                "title": "Tidigare snapshots",
+                "grid_options": {
+                  "columns": "full",
+                  "rows": "auto"
+                }
+              }
+            ]
+          }
+        ],
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "max_columns": 8,
+        "cards": []
+      },
+      {
+        "type": "sections",
+        "title": "Schema",
+        "path": "schema",
+        "icon": "mdi:school-outline",
+        "max_columns": 5,
+        "sections": [
+          {
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:school-schedule-card",
+                "title": "Matias schema",
+                "term": "Hösttermin 2026 · 24/8–18/12",
+                "exceptions": [
+                  {
+                    "date": "21/9",
+                    "label": "Studiedag"
+                  },
+                  {
+                    "date": "26/10–30/10",
+                    "label": "Höstlov"
+                  },
+                  {
+                    "date": "18/12",
+                    "label": "Sista skoldag"
+                  }
+                ],
+                "days": {
+                  "monday": [
+                    {
+                      "start": "08:15",
+                      "end": "08:55",
+                      "title": "Studiestöd",
+                      "details": "RGE",
+                      "room": "E319",
+                      "color": "#fff200"
+                    },
+                    {
+                      "start": "09:00",
+                      "end": "09:40",
+                      "title": "Mentorstid",
+                      "details": "EASR, RESA",
+                      "color": "#6d9275"
+                    },
+                    {
+                      "start": "09:40",
+                      "end": "10:00",
+                      "title": "Rast 4–6",
+                      "details": "SFZ, RESA, AEM, SGR, EA, ÅJNF, JTO, EASR, UBN, AMI",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "10:00",
+                      "end": "10:45",
+                      "title": "SV",
+                      "details": "GO, RESA",
+                      "color": "#46ad45"
+                    },
+                    {
+                      "start": "10:55",
+                      "end": "11:45",
+                      "title": "IDH",
+                      "details": "JTO, RESA",
+                      "room": "E011",
+                      "color": "#d92734"
+                    },
+                    {
+                      "start": "11:45",
+                      "end": "12:05",
+                      "title": "Elevlunch",
+                      "details": "ÅJNF, RESA, SGR, EA",
+                      "room": "Matsal",
+                      "compact": true,
+                      "color": "#eeeeee"
+                    },
+                    {
+                      "start": "12:05",
+                      "end": "12:35",
+                      "title": "Rast 4–6",
+                      "details": "ÅJNF, RESA, AEM, SFZ, FBN, EA",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "12:35",
+                      "end": "13:20",
+                      "title": "MA",
+                      "details": "EASR, RGE",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "13:25",
+                      "end": "14:25",
+                      "title": "NO",
+                      "details": "EASR, RESA",
+                      "color": "#064f4b"
+                    }
+                  ],
+                  "tuesday": [
+                    {
+                      "start": "08:10",
+                      "end": "08:50",
+                      "title": "Studiestöd",
+                      "details": "RESA",
+                      "room": "E319",
+                      "color": "#fff200"
+                    },
+                    {
+                      "start": "08:55",
+                      "end": "09:35",
+                      "title": "EN",
+                      "details": "EASR, RESA",
+                      "color": "#d3262e"
+                    },
+                    {
+                      "start": "09:40",
+                      "end": "10:00",
+                      "title": "Rast 4–6",
+                      "details": "SFZ, RESA, AEM, SGR, EA, AML, FBN",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "10:00",
+                      "end": "10:45",
+                      "title": "MA",
+                      "details": "EASR, RGE, RESA",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "10:45",
+                      "end": "11:45",
+                      "title": "NO",
+                      "details": "EASR, RESA",
+                      "color": "#064f4b"
+                    },
+                    {
+                      "start": "11:45",
+                      "end": "12:05",
+                      "title": "Elevlunch",
+                      "details": "ÅJNF, RESA, SGR, EA",
+                      "room": "Matsal",
+                      "compact": true,
+                      "color": "#eeeeee"
+                    },
+                    {
+                      "start": "12:05",
+                      "end": "12:35",
+                      "title": "Rast 4–6",
+                      "details": "CWG, ÅJNF, RESA, SFZ, AEM",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "12:35",
+                      "end": "13:40",
+                      "title": "SV",
+                      "details": "GO, EA, RESA",
+                      "color": "#46ad45"
+                    },
+                    {
+                      "start": "13:40",
+                      "end": "14:35",
+                      "title": "SO",
+                      "details": "GO, RESA",
+                      "color": "#c5386c"
+                    }
+                  ],
+                  "wednesday": [
+                    {
+                      "start": "08:10",
+                      "end": "08:55",
+                      "title": "MA",
+                      "details": "EASR",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "09:00",
+                      "end": "09:40",
+                      "title": "EN",
+                      "details": "EASR, RESA",
+                      "color": "#d3262e"
+                    },
+                    {
+                      "start": "09:40",
+                      "end": "10:00",
+                      "title": "Rast 4–6",
+                      "details": "CWG, SFZ, RESA, AEM, SGR, AMI",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "10:00",
+                      "end": "10:40",
+                      "title": "TK",
+                      "details": "EASR",
+                      "color": "#fff200"
+                    },
+                    {
+                      "start": "10:45",
+                      "end": "11:45",
+                      "title": "SO",
+                      "details": "GO, RESA",
+                      "color": "#c5386c"
+                    },
+                    {
+                      "start": "11:45",
+                      "end": "12:05",
+                      "title": "Elevlunch",
+                      "details": "ÅJNF, RESA, SGR",
+                      "room": "Matsal",
+                      "compact": true,
+                      "color": "#eeeeee"
+                    },
+                    {
+                      "start": "12:05",
+                      "end": "12:35",
+                      "title": "Rast 4–6",
+                      "details": "ÅJNF, RESA, SFZ, AEM",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "12:35",
+                      "end": "13:40",
+                      "title": "SV",
+                      "details": "GO, EA",
+                      "color": "#46ad45"
+                    },
+                    {
+                      "start": "13:40",
+                      "end": "14:30",
+                      "title": "MA",
+                      "details": "EASR, RESA, RGE",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "14:30",
+                      "end": "15:10",
+                      "title": "Studiestöd",
+                      "details": "SGR, RGE",
+                      "color": "#fff200"
+                    }
+                  ],
+                  "thursday": [
+                    {
+                      "start": "08:10",
+                      "end": "08:55",
+                      "title": "MA",
+                      "details": "EASR",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "08:55",
+                      "end": "09:40",
+                      "title": "SV",
+                      "details": "GO, RESA",
+                      "color": "#46ad45"
+                    },
+                    {
+                      "start": "09:40",
+                      "end": "10:00",
+                      "title": "Rast 4–6",
+                      "details": "SFZ, RESA, AEM, AJN, GO, AMI, SGR, EA",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "10:05",
+                      "end": "10:45",
+                      "title": "EN",
+                      "details": "EASR, RESA",
+                      "color": "#d3262e"
+                    },
+                    {
+                      "start": "10:55",
+                      "end": "11:45",
+                      "title": "IDH",
+                      "details": "JTO, RESA",
+                      "room": "E011",
+                      "color": "#d92734"
+                    },
+                    {
+                      "start": "11:45",
+                      "end": "12:05",
+                      "title": "Elevlunch",
+                      "details": "ÅJNF, RESA, SGR, EA",
+                      "room": "Matsal",
+                      "compact": true,
+                      "color": "#eeeeee"
+                    },
+                    {
+                      "start": "12:05",
+                      "end": "12:35",
+                      "title": "Rast 4–6",
+                      "details": "ÅJNF, RESA, SFZ, AEM, SGR, EA",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "12:35",
+                      "end": "13:50",
+                      "title": "SO",
+                      "details": "GO",
+                      "color": "#c5386c"
+                    },
+                    {
+                      "start": "13:55",
+                      "end": "14:35",
+                      "title": "Studiestöd",
+                      "details": "RESA, RGE",
+                      "room": "E319",
+                      "color": "#fff200"
+                    },
+                    {
+                      "start": "14:40",
+                      "end": "15:10",
+                      "title": "Kör/fördjupning",
+                      "details": "JRT1",
+                      "color": "#dddddd"
+                    }
+                  ],
+                  "friday": [
+                    {
+                      "start": "08:15",
+                      "end": "09:35",
+                      "title": "SL",
+                      "details": "ÅAL",
+                      "room": "E421",
+                      "color": "#087bc9"
+                    },
+                    {
+                      "start": "09:40",
+                      "end": "10:00",
+                      "title": "Rast 4–6",
+                      "details": "SFZ, RESA, ÅJNF, AEM, AJN, RKN, AMI",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "10:05",
+                      "end": "10:50",
+                      "title": "BL",
+                      "details": "CWG",
+                      "room": "E413",
+                      "color": "#55d7dc"
+                    },
+                    {
+                      "start": "10:55",
+                      "end": "11:40",
+                      "title": "MU",
+                      "details": "JRT1",
+                      "room": "E429",
+                      "color": "#aeb0c5"
+                    },
+                    {
+                      "start": "11:45",
+                      "end": "12:05",
+                      "title": "Elevlunch",
+                      "details": "JRT1, RESA, ÅAL",
+                      "room": "Matsal",
+                      "compact": true,
+                      "color": "#eeeeee"
+                    },
+                    {
+                      "start": "12:05",
+                      "end": "12:35",
+                      "title": "Rast 4–6",
+                      "details": "JRT1, RESA, SFZ, AEM, RGE",
+                      "compact": true,
+                      "color": "#e8e8e8"
+                    },
+                    {
+                      "start": "12:35",
+                      "end": "13:40",
+                      "title": "SV",
+                      "details": "GO, EA, RESA",
+                      "color": "#46ad45"
+                    },
+                    {
+                      "start": "13:40",
+                      "end": "14:05",
+                      "title": "SO",
+                      "details": "GO, RESA",
+                      "color": "#c5386c"
+                    }
+                  ]
+                },
+                "grid_options": {
+                  "columns": "full"
+                },
+                "back_image": "/local/images/back-arrow-icon.png",
+                "back_navigation_path": "/min-kontrollpanel/Main"
+              }
+            ],
+            "column_span": 5
+          }
+        ],
+        "cards": []
+      },
+      {
+        "type": "masonry",
+        "title": "Main_OLD",
+        "path": "Main_OLD",
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.vardagsrum_tak",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": true,
+                "icon": "phu:ikea-ps-2014-open",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.ikea_lampa_pilskott_lampa",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Golvlampa",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.hoger_fonster",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Vardagsrum fönster",
+                "icon": "mdi:ceiling-light",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "mdi:unicorn-variant",
+                "entity": "switch.aplampa_uttag_1",
+                "name": "Aplampa",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.vanster_fonster",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Kök fönster",
+                "icon": "mdi:ceiling-light",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.dimmer_underskap_lampa",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "none"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Kök underskåp",
+                "icon": "phu:bulb-group-ceiling-flush-circular",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "switch.hallampa",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "phu:desk-lamp",
+                "name": "Hallampa",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.sovrum_tak",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "icon": "phu:ceiling-lamp-round",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.fonsterlampa",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Sovrum fönster",
+                "icon": "mdi:floor-lamp",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.takplafond_matias",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Matias tak",
+                "icon": "phu:ceiling-aurelle-circle",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.matias_fonster",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "icon": "mdi:floor-lamp",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-light-card",
+                "entity": "light.matiasledlist",
+                "use_light_color": true,
+                "show_brightness_control": true,
+                "show_color_temp_control": true,
+                "show_color_control": true,
+                "collapsible_controls": true,
+                "layout": "horizontal",
+                "primary_info": "name",
+                "secondary_info": "state",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "fill_container": false,
+                "name": "Matias ledlist",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "switch.wiz_socket",
+                "tap_action": {
+                  "action": "toggle"
+                },
+                "hold_action": {
+                  "action": "more-info"
+                },
+                "double_tap_action": {
+                  "action": "none"
+                },
+                "icon": "mdi:led-strip",
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:vertical-stack-in-card",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-light-card",
+                    "use_light_color": true,
+                    "show_brightness_control": true,
+                    "show_color_temp_control": true,
+                    "show_color_control": true,
+                    "collapsible_controls": true,
+                    "name": "TV-led",
+                    "icon": "phu:lightstrip-tv",
+                    "entity": "light.fancy_led",
+                    "hold_action": {
+                      "action": "navigate",
+                      "navigation_path": "/min-kontrollpanel/tv-led"
+                    },
+                    "double_tap_action": {
+                      "action": "more-info"
+                    },
+                    "layout": "horizontal",
+                    "card_mod": {
+                      "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-chips-card",
+                    "alignment": "justify",
+                    "chips": [
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "select.select_option",
+                          "target": {
+                            "entity_id": "select.hdmi_sync_light_scene"
+                          },
+                          "data": {
+                            "option": "Screen - Movie"
+                          }
+                        },
+                        "icon": "{{ 'mdi:movie-open' if is_state('select.hdmi_sync_light_scene', 'Screen - Movie') else 'mdi:movie-open-outline' }}",
+                        "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Screen - Movie') else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "select.select_option",
+                          "target": {
+                            "entity_id": "select.hdmi_sync_light_scene"
+                          },
+                          "data": {
+                            "option": "Screen - Game"
+                          }
+                        },
+                        "icon": "{{ 'mdi:gamepad-variant' if is_state('select.hdmi_sync_light_scene', 'Screen - Game') else 'mdi:gamepad-variant-outline' }}",
+                        "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Screen - Game') else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "select.select_option",
+                          "target": {
+                            "entity_id": "select.hdmi_sync_light_scene"
+                          },
+                          "data": {
+                            "option": "Music - Spectrum"
+                          }
+                        },
+                        "icon": "{{ 'mdi:music-note' if is_state('select.hdmi_sync_light_scene', 'Music - Spectrum') else 'mdi:music-note-outline' }}",
+                        "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Music - Spectrum') else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "select.select_option",
+                          "target": {
+                            "entity_id": "select.hdmi_sync_light_scene"
+                          },
+                          "data": {
+                            "option": "Scene - Rainbow"
+                          }
+                        },
+                        "icon": "{{ 'mdi:looks' if is_state('select.hdmi_sync_light_scene', 'Scene - Rainbow') else 'mdi:looks' }}",
+                        "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Scene - Rainbow') else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "select.select_option",
+                          "target": {
+                            "entity_id": "select.hdmi_sync_light_scene"
+                          },
+                          "data": {
+                            "option": "Color Scene - Breath"
+                          }
+                        },
+                        "icon": "{{ 'mdi:weather-windy' if is_state('select.hdmi_sync_light_scene', 'Color Scene - Breath') else 'mdi:weather-windy' }}",
+                        "icon_color": "{{ 'green' if is_state('select.hdmi_sync_light_scene', 'Color Scene - Breath') else '' }}"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": {
+                        "mushroom-chips-card$": {
+                          ".": ".chip-container {\n  flex-wrap: nowrap;\n}\nmushroom-chip {\n  flex: 1 1 0%;\n}\n",
+                          "mushroom-chip$": "ha-card {\n  width: 100%;\n}\n"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:vertical-stack-in-card",
+                "cards": [
+                  {
+                    "type": "custom:mushroom-light-card",
+                    "entity": "light.led_bulb_string_lights_2",
+                    "use_light_color": true,
+                    "show_brightness_control": true,
+                    "show_color_temp_control": true,
+                    "show_color_control": true,
+                    "collapsible_controls": true,
+                    "name": "Ljusslinga ute",
+                    "icon": "phu:light-string",
+                    "layout": "horizontal",
+                    "hold_action": {
+                      "action": "more-info"
+                    },
+                    "tap_action": {
+                      "action": "toggle"
+                    },
+                    "card_mod": {
+                      "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-chips-card",
+                    "alignment": "justify",
+                    "chips": [
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.led_bulb_string_lights_2"
+                          },
+                          "data": {
+                            "effect": "Twilight"
+                          }
+                        },
+                        "icon": "{{ 'mdi:weather-sunset-up' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Twilight' else 'mdi:weather-sunset-up' }}",
+                        "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Twilight' else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.led_bulb_string_lights_2"
+                          },
+                          "data": {
+                            "effect": "Moonlight"
+                          }
+                        },
+                        "icon": "{{ 'mdi:weather-night' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Moonlight' else 'mdi:weather-night' }}",
+                        "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Moonlight' else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.led_bulb_string_lights_2"
+                          },
+                          "data": {
+                            "effect": "Meditation"
+                          }
+                        },
+                        "icon": "{{ 'mdi:meditation' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Meditation' else 'mdi:meditation' }}",
+                        "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Meditation' else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.led_bulb_string_lights_2"
+                          },
+                          "data": {
+                            "effect": "Romantic"
+                          }
+                        },
+                        "icon": "{{ 'mdi:heart' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Romantic' else 'mdi:heart' }}",
+                        "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Romantic' else '' }}"
+                      },
+                      {
+                        "type": "template",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.led_bulb_string_lights_2"
+                          },
+                          "data": {
+                            "effect": "Night"
+                          }
+                        },
+                        "icon": "{{ 'mdi:star' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Night' else 'mdi:star' }}",
+                        "icon_color": "{{ 'green' if state_attr('light.led_bulb_string_lights_2', 'effect') == 'Night' else '' }}"
+                      }
+                    ],
+                    "card_mod": {
+                      "style": {
+                        "mushroom-chips-card$": {
+                          ".": ".chip-container {\n  flex-wrap: nowrap;\n}\nmushroom-chip {\n  flex: 1 1 0%;\n}\n",
+                          "mushroom-chip$": "ha-card {\n  width: 50%;\n}\n",
+                          "card_mod": null
+                        }
+                      }
+                    },
+                    "style": "ha-card {\n  margin-top: -4px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                  }
+                ]
+              }
+            ],
+            "grid_options": {
+              "columns": 1,
+              "rows": "autom"
+            }
+          },
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:sonos-card",
+                "sections": [
+                  "player",
+                  "volumes",
+                  "groups",
+                  "grouping",
+                  "media browser",
+                  "queue"
+                ],
+                "topFavorites": [
+                  "CJ",
+                  "Chill Instrumental Mix",
+                  "My Outlaw Country",
+                  "Babymakin' - cocktail hour / bar music",
+                  "HEAVY FUZZ",
+                  "Metal-mix",
+                  "Rock-mix",
+                  "Feel Good Dinner",
+                  "P3 99.3 (Populärmusik)",
+                  "P4 Malmöhus 102.0 (Revy)",
+                  "BBC Radio 6 Music (Musik)",
+                  "myROCK 92.7 (Rock)",
+                  "Feelin' Good",
+                  "Outlaw Country",
+                  "Matias nya",
+                  "World's Best Christmas Playlist"
+                ],
+                "showNonSonosPlayers": false,
+                "entityId": "media_player.sonos_vardagsrum",
+                "entities": [
+                  "media_player.sonos_kok_2",
+                  "media_player.sonos_move",
+                  "media_player.sonos_vardagsrum",
+                  "media_player.hogtalare_badrum",
+                  "media_player.spotify_christian_palm"
+                ],
+                "dynamicVolumeSliderThreshold": 70,
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: -7px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "custom:mushroom-vacuum-card",
+                "entity": "vacuum.dreame_robot_vacuum_d9",
+                "commands": [
+                  "locate",
+                  "return_home",
+                  "start_pause"
+                ],
+                "hold_action": {
+                  "action": "navigate",
+                  "navigation_path": "/min-kontrollpanel/vacuum"
+                },
+                "icon": "mdi:robot-vacuum",
+                "icon_animation": true,
+                "card_mod": {
+                  "style": "ha-card {\n  margin-top: -6px;\n  margin-bottom: -6px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                }
+              },
+              {
+                "type": "conditional",
+                "conditions": [
+                  {
+                    "condition": "state",
+                    "entity": "input_boolean.tom_dammsugaren",
+                    "state": "on"
+                  }
+                ],
+                "card": {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "input_boolean.tom_dammsugaren",
+                  "name": "Töm dammsugaren",
+                  "icon": "mdi:robot-vacuum-alert",
+                  "icon_color": "red",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.dreame_mark_bin_emptied"
+                  },
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "double_tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  margin-top: -6px;\n  margin-bottom: -6px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                  }
+                }
+              },
+              {
+                "type": "conditional",
+                "conditions": [
+                  {
+                    "condition": "state",
+                    "entity": "fan.mi_smart_standing_fan_2",
+                    "state_not": "unavailable"
+                  }
+                ],
+                "card": {
+                  "type": "custom:mushroom-fan-card",
+                  "entity": "fan.mi_smart_standing_fan_2",
+                  "icon_animation": true,
+                  "fill_container": false,
+                  "show_percentage_control": true,
+                  "show_direction_control": false,
+                  "collapsible_controls": true,
+                  "hold_action": {
+                    "action": "navigate",
+                    "navigation_path": "/min-kontrollpanel/smart-fan"
+                  },
+                  "view_layout": {
+                    "column": 3
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  margin-top: 0px;\n  margin-bottom: -3px;\n  margin-left: 0px;\n  margin-right: 0px;\n}\n"
+                  },
+                  "layout": "horizontal"
+                }
+              }
+            ]
+          }
+        ],
+        "theme": "ios-dark-mode-dark-blue-alternative",
+        "badges": [
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_hall_temperatur",
+            "name": "Hall",
+            "tap_action": {
+              "action": "none"
+            },
+            "show_entity_picture": false
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_sovrum_temperatur",
+            "name": "Sovrum",
+            "tap_action": {
+              "action": "none"
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.temp_sens_ute_temperatur",
+            "name": "Ute",
+            "tap_action": {
+              "action": "none"
+            },
+            "show_entity_picture": false
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "X-mas lights",
+            "icon": "phu:christmas-tree",
+            "color": "red",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/min-kontrollpanel/christmas"
+            },
+            "visibility": [
+              {
+                "condition": "state",
+                "entity": "binary_sensor.jultid",
+                "state": "on"
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "Larm",
+            "icon": "mdi:bed-clock",
+            "color": "blue",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/min-kontrollpanel/alarm"
+            }
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "Vakna",
+            "icon": "mdi:weather-sunset-up",
+            "color": "orange",
+            "tap_action": {
+              "action": "perform-action",
+              "perform_action": "automation.trigger",
+              "target": {
+                "entity_id": "automation.vack_matias"
+              },
+              "data": {
+                "skip_condition": true
+              }
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "input_boolean.gast_hemma",
+            "name": "Gäst",
+            "tap_action": {
+              "action": "toggle"
+            }
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ b|min|round(0) }}%",
+            "icon": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'mdi:battery-10' if b|min <= 10 else ('mdi:battery-30' if b|min < 30 else ('mdi:battery-60' if b|min < 60 else 'mdi:battery-90')) }}",
+            "color": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'red' if b|min <= 10 else ('orange' if b|min < 30 else ('yellow' if b|min < 60 else 'green')) }}",
+            "icon_color": "{% set b=[states('sensor.temp_sens_hall_batteri')|float(100),states('sensor.temp_sens_sovrum_batteri')|float(100),states('sensor.temp_sens_ute_batteri')|float(100),states('sensor.sonos_move_batteri')|float(100),states('sensor.ljusknapp_matias_batteri')|float(100),states('sensor.ikea_fjarr_batteri')|float(100),states('sensor.ikea_vallhorn_wireless_motion_sensor_batteri')|float(100),states('sensor.motion_sensor_ts0202_batteri')|float(100),states('sensor.hue_dimmer_switch_1_batteri')|float(100),states('sensor.dreame_robot_vacuum_d9_battery_level')|float(100),states('sensor.ikea_rodret_dimmer_batteri')|float(100),states('sensor.homeassistantipad_battery_level_tracker')|float(100),states('sensor.christians_ipad_pro_battery_level')|float(100),states('sensor.christians_iphone_battery_level')|float(100),states('sensor.christians_iphone_watch_battery_level')|float(100),states('sensor.matias_iphone_13_battery_level')|float(100),100] %}{{ 'red' if b|min <= 10 else ('orange' if b|min < 30 else ('yellow' if b|min < 60 else 'green')) }}",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/min-kontrollpanel/batterier"
+            }
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "icon": "mdi:music-note",
+            "content": "",
+            "color": "blue",
+            "tap_action": {
+              "action": "navigate",
+              "navigation_path": "/musik-dashboard/musik"
+            }
+          },
+          {
+            "type": "entity",
+            "show_name": true,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "input_boolean.kiosk_mode",
+            "name": "Kiosk",
+            "tap_action": {
+              "action": "toggle"
+            },
+            "visibility": [
+              {
+                "condition": "user",
+                "users": [
+                  "81358b01215e44de8501228693da52a0"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "custom:mushroom-template-badge",
+            "content": "Kamera",
+            "icon": "mdi:alert",
+            "color": "red",
+            "icon_color": "red",
+            "tap_action": {
+              "action": "perform-action",
+              "perform_action": "input_boolean.turn_off",
+              "target": {
+                "entity_id": "input_boolean.kamera_snapshot_pga_rorelse"
+              }
+            },
+            "visibility": [
+              {
+                "condition": "state",
+                "entity": "input_boolean.kamera_snapshot_pga_rorelse",
+                "state": "on"
+              }
+            ]
+          }
+        ],
+        "visible": [
+          {
+            "user": "4b3cbe097cba4212b7a723235be03971"
+          }
+        ]
+      }
+    ]
+  }
+}

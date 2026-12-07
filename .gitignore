@@ -12,8 +12,5 @@ secrets.yaml
 *.log
 home-assistant.log*
 
-# Backups
-backups/
-
 # OS files
 .DS_Store

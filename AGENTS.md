@@ -22,6 +22,17 @@ Home Assistant (HA Green) configuration notes, plans, and helper YAML for `homea
 - Never hand-edit `.storage/` or databases — they are gitignored and unsafe to touch.
 - Follow the dashboard/script conventions described in `plan-mood-routing.md`.
 
+## Backups before changes
+
+Before changing anything in Home Assistant (automations, scripts, scenes, dashboards, helpers) via the MCP tools:
+
+1. Read the current config and save it to `backups/<domain>/<name>-<YYYY-MM-DD>-<reason>.<ext>` (e.g. `backups/automations/lights-2026-12-07-before-retry.json`).
+2. Commit the snapshot: `snapshot: <what> before <change>`.
+3. Make the change in Home Assistant.
+4. Commit the result: `change: <description>`.
+
+Scan every snapshot for secrets before committing — some automations embed API keys in headers or URLs. Redact or skip anything sensitive.
+
 ## Repo conventions
 
 - Commit messages: short imperative summary ("Add README", "Fix e2label note").

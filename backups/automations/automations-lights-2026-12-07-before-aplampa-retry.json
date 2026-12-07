@@ -1,0 +1,65 @@
+{
+  "_note": "Rollback data for the 2026-12-07 change: Ledhyllan (switch.wiz_socket) added to the evening automations and Aplampan's turn-on moved into the new script script.tand_aplampa (retry). The 'original_actions' below are the untouched action lists of the four automations; restoring means writing the automation config with these actions again (ha_config_set_automation with config=..., force_replace=True). Everything else in those automations (triggers, conditions, mode, categories) is unchanged.",
+  "created": "2026-12-07",
+  "script_created": {
+    "script_id": "tand_aplampa",
+    "entity_id": "script.tand_aplampa",
+    "note": "New script; to undo, delete it with ha_config_remove_script('script.tand_aplampa') and restore the actions below."
+  },
+  "automations": {
+    "automation.morning_lights": {
+      "config_hash_before": "a7d1f9ad7a0e2a21",
+      "original_actions": [
+        {"type": "turn_on", "device_id": "600e0b057266c392bddb944116332a8c", "entity_id": "df03e2a9b663c377f8f9693e184f4c95", "domain": "light"},
+        {"type": "turn_on", "device_id": "e8c9b171b37afee763822797a1241e70", "entity_id": "066689d270e3d82e76931c8ae4f5bf23", "domain": "light"},
+        {"type": "turn_on", "device_id": "b1d4027aaa98530c481aca503e444bb0", "entity_id": "9b98195f7d43e08eec28ba1b2bf86bbd", "domain": "light"},
+        {"type": "turn_on", "device_id": "e9a2cb65c5e8a60672eb1d5d39a5964e", "entity_id": "70fada25df1cb13aff11fa8bb6cc7359", "domain": "switch"},
+        {"type": "turn_on", "device_id": "f3305168b22a40845609efad7b0442ce", "entity_id": "96a11aec814f159c9fa09daefd4ba3b8", "domain": "switch"}
+      ]
+    },
+    "automation.tand_nar_jag_kommer_hem": {
+      "config_hash_before": "0c500b458967c467",
+      "original_actions": [
+        {
+          "parallel": [
+            {"action": "light.turn_on", "metadata": {}, "data": {"brightness_pct": 30}, "target": {"device_id": ["e8c9b171b37afee763822797a1241e70", "600e0b057266c392bddb944116332a8c", "b796d41fed87ba360c92585805e9a6b4", "a3da3842876708c36044aa0689e05615", "b1d4027aaa98530c481aca503e444bb0"], "entity_id": "light.wled"}},
+            {"type": "turn_on", "device_id": "e9a2cb65c5e8a60672eb1d5d39a5964e", "entity_id": "70fada25df1cb13aff11fa8bb6cc7359", "domain": "switch"},
+            {"type": "turn_on", "device_id": "f3305168b22a40845609efad7b0442ce", "entity_id": "96a11aec814f159c9fa09daefd4ba3b8", "domain": "switch"},
+            {"if": [{"condition": "device", "device_id": "80e9cb6b73858d81d685652c5ea4b3df", "domain": "media_player", "entity_id": "fd0f3ff63478d0eb894e1752dde7feb0", "type": "is_on"}], "then": [{"type": "turn_on", "device_id": "2720a6754157d7d13ce1421ee33b7cd0", "entity_id": "d66445d1f04a7745d12ac0542333af97", "domain": "light"}], "enabled": true}
+          ]
+        },
+        {"if": [{"condition": "state", "entity_id": "binary_sensor.jultid", "state": ["on"]}], "then": [{"action": "automation.trigger", "metadata": {}, "target": {"entity_id": "automation.tand_julbelysning"}, "data": {"skip_condition": true}}]},
+        {"action": "input_boolean.turn_off", "metadata": {}, "target": {"entity_id": "input_boolean.slackomborta"}, "data": {}},
+        {"action": "automation.turn_on", "metadata": {}, "data": {}, "target": {"entity_id": "automation.diskbanksbelysning"}}
+      ]
+    },
+    "automation.tand_vid_solnedgang": {
+      "config_hash_before": "f0b5cf56a5326306",
+      "original_actions": [
+        {
+          "parallel": [
+            {"action": "light.turn_on", "metadata": {}, "data": {"brightness_pct": 30}, "target": {"device_id": ["e8c9b171b37afee763822797a1241e70", "600e0b057266c392bddb944116332a8c", "b796d41fed87ba360c92585805e9a6b4", "a3da3842876708c36044aa0689e05615", "b1d4027aaa98530c481aca503e444bb0"]}},
+            {"type": "turn_on", "device_id": "e9a2cb65c5e8a60672eb1d5d39a5964e", "entity_id": "70fada25df1cb13aff11fa8bb6cc7359", "domain": "switch"},
+            {"type": "turn_on", "device_id": "f3305168b22a40845609efad7b0442ce", "entity_id": "96a11aec814f159c9fa09daefd4ba3b8", "domain": "switch"},
+            {"action": "light.turn_on", "target": {"entity_id": "light.led_bulb_string_lights_2"}, "data": {"brightness_pct": 20, "color_temp_kelvin": 2000}},
+            {"action": "light.turn_on", "metadata": {}, "target": {"device_id": "89582ac98de60ceb8230ace173252b8e"}, "data": {}},
+            {"if": [{"condition": "device", "device_id": "80e9cb6b73858d81d685652c5ea4b3df", "domain": "media_player", "entity_id": "fd0f3ff63478d0eb894e1752dde7feb0", "type": "is_on"}], "then": [{"type": "turn_on", "device_id": "2720a6754157d7d13ce1421ee33b7cd0", "entity_id": "d66445d1f04a7745d12ac0542333af97", "domain": "light"}], "enabled": true}
+          ]
+        }
+      ]
+    },
+    "automation.tand_nar_gast_anlander_efter_slack": {
+      "config_hash_before": "3a670a76ef1cbb2a",
+      "original_actions": [
+        {
+          "parallel": [
+            {"action": "light.turn_on", "data": {"brightness_pct": 30}, "target": {"device_id": ["e8c9b171b37afee763822797a1241e70", "600e0b057266c392bddb944116332a8c", "b796d41fed87ba360c92585805e9a6b4", "a3da3842876708c36044aa0689e05615", "b1d4027aaa98530c481aca503e444bb0"]}},
+            {"type": "turn_on", "device_id": "e9a2cb65c5e8a60672eb1d5d39a5964e", "entity_id": "70fada25df1cb13aff11fa8bb6cc7359", "domain": "switch"},
+            {"type": "turn_on", "device_id": "f3305168b22a40845609efad7b0442ce", "entity_id": "96a11aec814f159c9fa09daefd4ba3b8", "domain": "switch"},
+            {"if": [{"condition": "state", "entity_id": "media_player.samsung_q80_series_65", "state": "on"}], "then": [{"type": "turn_on", "device_id": "2720a6754157d7d13ce1421ee33b7cd0", "entity_id": "d66445d1f04a7745d12ac0542333af97", "domain": "light"}]}
+          ]
+        }
+      ]
+    }
+  }
+}
